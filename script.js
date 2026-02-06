@@ -1,68 +1,25 @@
-function saveCustomer() {
-  let customer = {
-    id: cid.value,
-    name: name.value,
-    mobile: mobile.value,
+function searchCustomer() {
+  const searchValue = document.getElementById("searchInput").value.trim();
+  const customers = JSON.parse(localStorage.getItem("customers")) || [];
 
-    shirt: {
-      length: s_length.value,
-      shoulder: shoulder.value,
-      chest: chest.value,
-      sleeve: sleeve.value,
-      cuff: cuff.value,
-      collar: collar.value
-    },
+  const customer = customers.find(
+    c => c.id === searchValue || c.mobile === searchValue
+  );
 
-    pant: {
-      length: p_length.value,
-      waist: waist.value,
-      hip: hip.value,
-      thigh: thigh.value,
-      knee: knee.value,
-      bottom: bottom.value
-    }
-  };
+  const result = document.getElementById("result");
 
-  if(customer.id=="" || customer.name=="" || customer.mobile=="") {
-    alert("Please fill basic details");
+  if (!customer) {
+    result.innerHTML = "<p style='color:red;'>Customer not found ❌</p>";
     return;
   }
 
-  localStorage.setItem(customer.id, JSON.stringify(customer));
-  localStorage.setItem(customer.mobile, JSON.stringify(customer));
+  result.innerHTML = `
+    <h3>👤 Customer Details</h3>
+    <p><b>Name:</b> ${customer.name}</p>
+    <p><b>Mobile:</b> ${customer.mobile}</p>
 
-  alert("Customer saved successfully 💖");
-}
-
-function searchCustomer() {
-  let key = search.value;
-  let data = localStorage.getItem(key);
-
-  if(data == null) {
-    result.innerHTML = "❌ No customer found";
-  } else {
-    let c = JSON.parse(data);
-
-    result.innerHTML = `
-    <h4>👤 Customer Details</h4>
-    <b>Name:</b> ${c.name}<br>
-    <b>Mobile:</b> ${c.mobile}<br><br>
-
-    <h4>👔 Shirt</h4>
-    Length: ${c.shirt.length}<br>
-    Shoulder: ${c.shirt.shoulder}<br>
-    Chest: ${c.shirt.chest}<br>
-    Sleeve: ${c.shirt.sleeve}<br>
-    Cuff: ${c.shirt.cuff}<br>
-    Collar: ${c.shirt.collar}<br><br>
-
-    <h4>👖 Pant</h4>
-    Length: ${c.pant.length}<br>
-    Waist: ${c.pant.waist}<br>
-    Hip: ${c.pant.hip}<br>
-    Thigh: ${c.pant.thigh}<br>
-    Knee: ${c.pant.knee}<br>
-    Bottom: ${c.pant.bottom}
-    `;
-  }
-}
+    <h4>👕 Shirt</h4>
+    <p>Length: ${customer.shirt.length}</p>
+    <p>Shoulder: ${customer.shirt.shoulder}</p>
+    <p>Chest: ${customer.shirt.chest}</p>
+    <p>Sleeve: ${customer.shirt.sl
