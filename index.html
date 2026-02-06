@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Tailor - Gents Measurement App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>🪡 Smart Tailor - Gents Customer Manager</h2>
+
+<div class="box">
+  <h3>Add New Customer</h3>
+
+  <input id="cid" placeholder="Customer ID">
+  <input id="name" placeholder="Customer Name">
+  <input id="mobile" placeholder="Mobile Number">
+
+  <h4>👔 Shirt Measurements</h4>
+  <input id="s_length" placeholder="Shirt Length">
+  <input id="shoulder" placeholder="Shoulder">
+  <input id="chest" placeholder="Chest">
+  <input id="sleeve" placeholder="Sleeve Length">
+  <input id="cuff" placeholder="Cuff">
+  <input id="collar" placeholder="Collar">
+
+  <h4>👖 Pant Measurements</h4>
+  <input id="p_length" placeholder="Pant Length">
+  <input id="waist" placeholder="Waist">
+  <input id="hip" placeholder="Hip">
+  <input id="thigh" placeholder="Thigh">
+  <input id="knee" placeholder="Knee">
+  <input id="bottom" placeholder="Bottom">
+
+  <button onclick="saveCustomer()">Save Customer</button>
+</div>
+
+<div class="box">
+  <h3>Search Customer</h3>
+
+  <input id="search" placeholder="Enter Customer ID or Mobile">
+  <button onclick="searchCustomer()">Search</button>
+
+  <div id="result"></div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
